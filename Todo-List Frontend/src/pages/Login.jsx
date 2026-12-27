@@ -1,0 +1,188 @@
+import { useState } from 'react';
+import { Link as RouterLink, Navigate, useNavigate } from 'react-router-dom';
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  CircularProgress,
+  Grid,
+  IconButton,
+  InputAdornment,
+  Link,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
+import Visibility from '@mui/icons-material/Visibility';
+import VisibilityOff from '@mui/icons-material/VisibilityOff';
+import TaskAltIcon from '@mui/icons-material/TaskAlt';
+import { useAuth } from '../context/AuthContext';
+
+export default function Login() {
+  const { login, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    if (!email.trim() || !password) {
+      setError('Please enter both email and password.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await login(email.trim(), password);
+      navigate('/', { replace: true });
+    } catch (err) {
+      setError(err.response?.data?.msg || 'Login failed. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <Box
+      sx={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        p: { xs: 2, sm: 4 },
+        bgcolor: 'background.default',
+      }}
+    >
+      <Card sx={{ width: '100%', maxWidth: 900, overflow: 'hidden' }}>
+        <Grid container>
+          {/* Left Classic Branding Panel */}
+          <Grid
+            size={{ xs: 12, md: 5 }}
+            sx={{
+              bgcolor: 'primary.main',
+              color: 'primary.contrastText',
+              p: { xs: 3, md: 5 },
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+            }}
+          >
+            <Stack direction="row" spacing={1.5} alignItems="center">
+              <Box
+                sx={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: '8px',
+                  bgcolor: 'rgba(255,253,249,0.16)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <TaskAltIcon />
+              </Box>
+              <Typography variant="h6" fontWeight={700}>
+                TaskFlow
+              </Typography>
+            </Stack>
+
+            <Box sx={{ my: { xs: 3, md: 6 } }}>
+              <Typography variant="h4" fontWeight={700} lineHeight={1.25} sx={{ mb: 2 }}>
+                A quiet space for your daily work.
+              </Typography>
+              <Typography variant="body2" sx={{ color: 'rgba(255,253,249,0.82)', lineHeight: 1.7 }}>
+                Capture ideas, track priorities, and keep every task private to your personal ledger.
+              </Typography>
+            </Box>
+
+            <Typography variant="caption" sx={{ color: 'rgba(255,253,249,0.65)' }}>
+              Simple. Private. Timeless.
+            </Typography>
+          </Grid>
+
+          {/* Right Form Panel */}
+          <Grid size={{ xs: 12, md: 7 }} sx={{ p: { xs: 3, sm: 5 } }}>
+            <Stack spacing={3}>
+              <Box>
+                <Typography variant="h5" fontWeight={700}>
+                  Sign in to your account
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                  Welcome back — enter your credentials to continue.
+                </Typography>
+              </Box>
+
+              {error && <Alert severity="error">{error}</Alert>}
+
+              <Box component="form" onSubmit={handleSubmit} noValidate>
+                <Stack spacing={2.5}>
+                  <TextField
+                    label="Email address"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    fullWidth
+                    required
+                    autoComplete="email"
+                    autoFocus
+                  />
+
+                  <TextField
+                    label="Password"
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    fullWidth
+                    required
+                    autoComplete="current-password"
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            onClick={() => setShowPassword((prev) => !prev)}
+                            edge="end"
+                            aria-label={showPassword ? 'Hide password' : 'Show password'}
+                          >
+                            {showPassword ? <VisibilityOff /> : <Visibility />}
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    }}
+                  />
+
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    size="large"
+                    fullWidth
+                    disabled={submitting}
+                    sx={{ py: 1.4 }}
+                  >
+                    {submitting ? <CircularProgress size={22} color="inherit" /> : 'Sign In'}
+                  </Button>
+                </Stack>
+              </Box>
+
+              <Typography variant="body2" color="text.secondary">
+                Don&apos;t have an account?{' '}
+                <Link component={RouterLink} to="/signup" fontWeight={600} underline="hover">
+                  Create one
+                </Link>
+              </Typography>
+            </Stack>
+          </Grid>
+        </Grid>
+      </Card>
+    </Box>
+  );
+}
