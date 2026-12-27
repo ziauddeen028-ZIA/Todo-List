@@ -1,5 +1,4 @@
 import { AppBar, Avatar, Box, Button, Container, Stack, Toolbar, Typography } from '@mui/material';
-import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import LogoutIcon from '@mui/icons-material/Logout';
 
 export default function Navbar({ user, onLogout }) {
@@ -20,19 +19,18 @@ export default function Navbar({ user, onLogout }) {
         <Toolbar disableGutters sx={{ justifyContent: 'space-between', py: 0.75 }}>
           <Stack direction="row" spacing={1.5} alignItems="center">
             <Box
+              component="img"
+              src="/taskflow-logo.jpg"
+              alt="TaskFlow logo"
               sx={{
-                width: 38,
-                height: 38,
+                width: 40,
+                height: 40,
                 borderRadius: '8px',
-                bgcolor: 'primary.main',
-                color: 'primary.contrastText',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                objectFit: 'cover',
+                display: 'block',
+                border: '1px solid #d4cab9',
               }}
-            >
-              <TaskAltIcon fontSize="small" />
-            </Box>
+            />
             <Box>
               <Typography variant="h6" fontWeight={700} lineHeight={1.15} sx={{ fontSize: '1.15rem' }}>
                 TaskFlow

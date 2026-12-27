@@ -85,18 +85,18 @@ export default function Signup() {
           >
             <Stack direction="row" spacing={1.5} alignItems="center">
               <Box
+                component="img"
+                src="/taskflow-logo.jpg"
+                alt="TaskFlow logo"
                 sx={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: '8px',
-                  bgcolor: 'rgba(255,253,249,0.16)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  width: 44,
+                  height: 44,
+                  borderRadius: '10px',
+                  objectFit: 'cover',
+                  display: 'block',
+                  border: '1px solid rgba(255,253,249,0.25)',
                 }}
-              >
-                <TaskAltIcon />
-              </Box>
+              />
               <Typography variant="h6" fontWeight={700}>
                 TaskFlow
               </Typography>
